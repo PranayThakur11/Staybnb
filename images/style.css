@@ -1,0 +1,748 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  color: #fff;
+}
+
+/* Navbar */
+.navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.nav-links a {
+  display: inline-block;   /* 👈 this makes transform work */
+  margin: 0 15px;
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.nav-links a:hover {
+  transform: scale(1.1);   /* smooth grow */
+  color: #f4a213;          /* hover color */
+}
+
+.register-btn {
+  background: white;
+  color: black;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.register-btn:hover {
+  transform: scale(1.1);   /* makes button bigger */
+  color: blue;             /* text turns blue */
+}
+
+/* Hero Section */
+.hero {
+  height: 100vh;
+  background: url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80") no-repeat center center/cover;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.hero-content {
+  position: relative;
+  text-align: center;
+  z-index: 2;
+  max-width: 900px;
+  width: 100%;
+  padding: 20px;
+}
+
+.hero-content h1 {
+  font-size: 48px;
+  margin-bottom: 40px;
+}
+
+/* Search Box */
+.search-box {
+  display: flex;
+  background: white;
+  color: black;
+  border-radius: 50px;
+  overflow: hidden;
+  padding: 10px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.search-field {
+  display: flex;
+  flex-direction: column;
+  padding: 0 15px;
+}
+
+.search-field label {
+  font-size: 12px;
+  color: gray;
+  margin-bottom: 5px;
+}
+
+.search-field input {
+  border: none;
+  outline: none;
+  font-size: 14px;
+}
+
+.search-btn {
+  background: #ff385c;
+  color: white;
+  border: none;
+  font-size: 18px;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .navbar {
+    flex-direction: column;
+  }
+
+  .nav-links {
+    margin: 15px 0;
+  }
+
+  .hero-content h1 {
+    font-size: 32px;
+  }
+
+  .search-box {
+    flex-direction: column;
+    border-radius: 20px;
+    gap: 15px;
+  }
+
+  .search-field {
+    width: 100%;
+  }
+
+  .search-btn {
+    align-self: center;
+  }
+}
+/* Exclusives Section */
+.exclusive-section {
+  padding: 50px 60px;
+}
+
+.exclusive-heading {
+  font-size: 24px;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.exclusive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.exclusive-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+}
+
+.exclusive-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.exclusive-card h4 {
+  font-size: 16px;
+  margin: 10px 0 5px;
+  font-weight: 600;
+  color: #333;
+}
+
+.exclusive-card p {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 15px;
+}
+
+.exclusive-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+}
+
+/* Trending Section */
+.trending-section {
+  padding: 50px 60px;
+}
+
+.trending-heading {
+  font-size: 24px;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.trending {
+  /* text-align: center; */
+  font-size: 1rem;
+  color: rgb(28, 23, 23); /* change to white if your bg is dark */
+  margin-top: 40px;
+  margin-bottom: 30px;
+  position: relative;
+  z-index: 2; /* ensures it's above background */
+}
+
+.trending-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.trending-card {
+  text-align: center;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.trending-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-bottom: 1px solid #eee;
+}
+
+.trending-card h4 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin: 12px 0;
+}
+
+.trending-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+}
+
+.opportunity {
+  width: 100%; /* full width for responsiveness */
+  max-width: 70rem; /* don’t stretch too much on big screens */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  margin: 2rem auto; /* center horizontally */
+  padding: 2rem;
+  border-radius: 0.3rem;
+
+  /* background image */
+  background: url("banner-2.png") no-repeat center center/cover;
+  position: relative;
+  color: rgb(231, 223, 223);
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.7); /* makes text visible on image */
+}
+
+#opportunity_para1 {
+  font-size: 2rem; /* bigger */
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+#opportunity_para2 {
+  font-size: 1.2rem; /* smaller */
+  margin-bottom: 1rem;
+}
+
+#opportunity_anchor {
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none; /* remove underline */
+  color: #ffffff;
+  background: rgba(254, 4, 4, 0.6);
+  padding: 0.5rem 1rem;
+  border-radius: 0.2rem;
+  transition: background 0.3s ease;
+}
+
+#opportunity_anchor:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+  .opportunity {
+    padding: 1.5rem;
+    text-align: center;
+    align-items: center;
+  }
+
+  #opportunity_para1 {
+    font-size: 1.5rem;
+  }
+
+  #opportunity_para2 {
+    font-size: 1rem;
+  }
+
+  #opportunity_anchor {
+    font-size: 0.9rem;
+  }
+}
+
+.travellers {
+  width: 100%;
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+.travellers-heading {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  color: #333;
+}
+
+.stories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.story-card {
+  background: #fff;
+  border-radius: 0.8rem;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.story-card:hover {
+  transform: translateY(-5px);
+}
+
+.story-img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+.story-text {
+  font-size: 1rem;
+  padding: 2rem;
+  text-align: center;
+  color: #444;
+}
+
+/* 📱 Responsive: tablets */
+@media (max-width: 992px) {
+  .stories-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 📱 Responsive: mobiles */
+@media (max-width: 600px) {
+  .stories-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .story-img {
+    height: 180px;
+  }
+
+  .travellers-heading {
+    font-size: 1.6rem;
+  }
+}
+.money_button {
+    display: inline-block;
+    margin: 2rem auto 4rem auto; /* center horizontally and add vertical spacing */
+    padding: 1rem 3rem; /* slightly reduced horizontal padding for responsiveness */
+    margin-left: 32rem;
+    background: linear-gradient(135deg, #eb3a46, #ff6b81); /* gradient for attractive look */
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: none; /* remove default border */
+    border-radius: 2rem;
+    cursor: pointer;
+    transition: all 0.3s ease; /* smooth hover effect */
+    text-align: center;
+}
+
+/* Hover effect for interactivity */
+.money_button:hover {
+    transform: scale(1.05); /* slightly enlarge button */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); /* subtle shadow */
+    background: linear-gradient(135deg, #ff6b81, #eb3a46); /* gradient swap */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .money_button {
+        margin-left: auto;
+        margin-right: auto;
+        padding: 0.8rem 2.5rem;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .money_button {
+        padding: 0.6rem 2rem;
+        font-size: 0.9rem;
+    }
+}
+
+.about_staybnb {
+    max-width: 800px;
+    margin: 4rem auto;
+    padding: 2rem 1rem;
+    text-align: center;
+    background-color: #f9f9f9; /* subtle light background */
+    border-radius: 1rem;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1); /* soft shadow */
+    font-family: 'Arial', sans-serif;
+}
+
+.about_staybnb h2 {
+    font-size: 2rem;
+    color: #000; /* black color for heading */
+    margin-bottom: 1.5rem;
+}
+
+.about_staybnb p {
+    font-size: 1rem;
+    color: #333;
+    line-height: 1.8; /* improves readability */
+    width: 100%; /* paragraph covers 85% of section width */
+    margin: 0 auto; /* center the paragraph */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .about_staybnb {
+        margin: 3rem 1rem;
+        padding: 1.5rem;
+    }
+
+    .about_staybnb h2 {
+        font-size: 1.5rem;
+    }
+
+    .about_staybnb p {
+        font-size: 0.95rem;
+        width: 90%; /* slightly increase width for smaller screens */
+    }
+}
+
+@media (max-width: 480px) {
+    .about_staybnb {
+        padding: 1rem;
+    }
+
+    .about_staybnb h2 {
+        font-size: 1.3rem;
+    }
+
+    .about_staybnb p {
+        font-size: 0.9rem;
+        width: 95%; /* almost full width on mobile */
+    }
+}
+
+/* Footer Styles */
+.footer {
+    background-color: #f2f2f2;
+    padding: 2rem 1rem;
+    text-align: center;
+    font-family: 'Arial', sans-serif;
+}
+
+.footer .social_icons {
+    margin-bottom: 1rem;
+}
+
+.footer .social_icons a {
+    display: inline-block;
+    margin: 0 0.8rem;
+    font-size: 1.5rem;
+    color: grey; /* grey filter for icons */
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.footer .social_icons a:hover {
+    color: #eb3a46; /* color change on hover */
+    transform: scale(1.2);
+}
+
+.footer .copyright p {
+    color: #555;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* More Responsive design */
+/* 📱 Extra Responsive Media Queries */
+
+/* Large tablets and smaller desktops */
+@media (max-width: 1024px) {
+    .navbar {
+        padding: 15px 40px;
+    }
+
+    .hero-content h1 {
+        font-size: 40px;
+    }
+
+    .exclusive-section,
+    .trending-section,
+    .travellers,
+    .opportunity,
+    .about_staybnb {
+        padding: 40px 30px;
+    }
+
+    .exclusive-grid,
+    .trending-grid,
+    .stories-grid {
+        gap: 15px;
+    }
+
+    .money_button {
+        padding: 0.9rem 2.8rem;
+        font-size: 1.1rem;
+    }
+}
+
+/* Medium tablets */
+@media (max-width: 900px) {
+    .exclusive-grid,
+    .trending-grid,
+    .stories-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+
+    .opportunity {
+        max-width: 90%;
+        padding: 1.5rem;
+        text-align: center;
+        align-items: center;
+    }
+
+    .about_staybnb p {
+        width: 90%;
+    }
+
+    .money_button {
+        padding: 0.8rem 2.5rem;
+        font-size: 1rem;
+    }
+}
+
+/* Small tablets and large phones */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        padding: 15px 20px;
+    }
+
+    .nav-links {
+        margin: 10px 0;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+        margin-bottom: 30px;
+    }
+
+    .search-box {
+        flex-direction: column;
+        border-radius: 20px;
+        gap: 12px;
+    }
+
+    .search-field {
+        width: 100%;
+    }
+
+    .search-btn {
+        align-self: center;
+    }
+
+    .exclusive-grid,
+    .trending-grid,
+    .stories-grid {
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 12px;
+    }
+
+    .opportunity {
+        padding: 1.2rem;
+    }
+
+    #opportunity_para1 {
+        font-size: 1.5rem;
+    }
+
+    #opportunity_para2 {
+        font-size: 1rem;
+    }
+
+    #opportunity_anchor {
+        font-size: 0.9rem;
+    }
+
+    .about_staybnb {
+        margin: 2.5rem 1rem;
+        padding: 1.2rem;
+    }
+
+    .about_staybnb h2 {
+        font-size: 1.5rem;
+    }
+
+    .about_staybnb p {
+        font-size: 0.95rem;
+        width: 90%;
+    }
+
+    .money_button {
+        padding: 0.7rem 2.2rem;
+        font-size: 0.95rem;
+    }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+    .navbar {
+        padding: 10px 15px;
+    }
+
+    .hero-content h1 {
+        font-size: 28px;
+        margin-bottom: 20px;
+    }
+
+    .exclusive-section,
+    .trending-section,
+    .travellers,
+    .opportunity,
+    .about_staybnb {
+        padding: 20px 15px;
+    }
+
+    .exclusive-grid,
+    .trending-grid,
+    .stories-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .opportunity {
+        padding: 1rem;
+        max-width: 95%;
+    }
+
+    #opportunity_para1 {
+        font-size: 1.3rem;
+    }
+
+    #opportunity_para2 {
+        font-size: 0.9rem;
+    }
+
+    #opportunity_anchor {
+        font-size: 0.85rem;
+        padding: 0.4rem 0.9rem;
+    }
+
+    .about_staybnb {
+        margin: 2rem 1rem;
+        padding: 1rem;
+    }
+
+    .about_staybnb h2 {
+        font-size: 1.3rem;
+    }
+
+    .about_staybnb p {
+        font-size: 0.9rem;
+        width: 95%;
+    }
+
+    .money_button {
+        padding: 0.6rem 2rem;
+        font-size: 0.85rem;
+    }
+
+    .footer .social_icons a {
+        margin: 0 0.5rem;
+    }
+
+    .footer .social_icons a svg {
+        width: 25px;
+        height: 25px;
+    }
+}
+
+/* Extra small devices */
+@media (max-width: 360px) {
+    .hero-content h1 {
+        font-size: 24px;
+    }
+
+    .money_button {
+        padding: 0.5rem 1.8rem;
+        font-size: 0.8rem;
+    }
+
+    .about_staybnb p {
+        font-size: 0.85rem;
+    }
+}
